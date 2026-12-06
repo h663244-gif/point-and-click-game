@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gull Rock Light — a point and click game</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="gameShell" aria-label="Gull Rock Light, a point and click game">
+  <header id="topBar">
+    <div id="titleBlock">
+      <h1>GULL ROCK LIGHT</h1>
+      <p id="objectiveLine">Relight the lighthouse lamp before the supply boat arrives.</p>
+    </div>
+    <div id="progressBlock" aria-label="Quest progress">
+      <span id="progressLabel">Lamp lit: 0 of 4 steps</span>
+      <ol id="stepList">
+        <li data-step="key">Find the copper key</li>
+        <li data-step="flame">Light your lantern</li>
+        <li data-step="gate">Open the cliff gate</li>
+        <li data-step="lamp">Fill and light the great lamp</li>
+      </ol>
+    </div>
+    <button id="restartButton" type="button" title="Restart the game (R)">↻ Restart</button>
+  </header>
+
+  <nav id="sceneNav" aria-label="Places">
+    <button type="button" class="scene-tab" data-scene="cottage">🏠 Keeper's Cottage</button>
+    <button type="button" class="scene-tab" data-scene="cliff">🌊 Cliff Path</button>
+    <button type="button" class="scene-tab" data-scene="lantern">💡 Lantern Room</button>
+  </nav>
+
+  <section id="sceneStage" aria-label="Scene">
+    <div id="sceneArt" aria-hidden="true"></div>
+    <div id="hotspotLayer"></div>
+    <div id="elinFigure" aria-hidden="true"></div>
+    <div id="winOverlay" hidden>
+      <div id="winCard" role="dialog" aria-label="You win">
+        <p id="winKicker">THE LAMP IS LIT</p>
+        <h2>Gull Rock shines again.</h2>
+        <p id="winText">Warm light sweeps the storm. The supply boat turns toward the rock, and Old Tom is already making tea.</p>
+        <p id="winStats"></p>
+        <button id="playAgainButton" type="button">Play again</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="dialogueBox" aria-live="polite">
+    <p id="speakerName">Elin</p>
+    <p id="dialogueLine">The storm is getting worse. First, I should search the cottage — something here will help me reach the lamp.</p>
+    <p id="hintLine">Click a glowing hotspot, or press Tab / arrow keys to move between them and Enter to use one. Click an inventory item first to use it on a hotspot; Esc puts it away.</p>
+  </section>
+
+  <footer id="inventoryBar" aria-label="Inventory">
+    <span id="inventoryTitle">INVENTORY</span>
+    <div id="inventorySlots"></div>
+    <span id="selectedChip">Nothing selected — click an item, then a hotspot.</span>
+  </footer>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
